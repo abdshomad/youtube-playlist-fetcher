@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Playlist Transcript App</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Playlist Transcript App</h1>
+        <p>Paste a YouTube playlist URL to preview and download transcripts.</p>
+      </header>
+
+      <section class="card">
+        <form method="post" class="form">
+          <label for="playlist_url">YouTube Playlist URL</label>
+          <input
+            id="playlist_url"
+            name="playlist_url"
+            type="url"
+            placeholder="https://www.youtube.com/playlist?list=..."
+            value="{{ playlist_url or '' }}"
+            required
+          />
+          <button type="submit">Fetch Transcript</button>
+        </form>
+
+        {% if error %}
+        <div class="alert alert-error">{{ error }}</div>
+        {% endif %}
+
+        {% if success %}
+        <div class="alert alert-success">{{ success }}</div>
+        {% endif %}
+      </section>
+
+      {% if job %}
+      <section class="card result">
+        <div class="video-preview">
+          <iframe
+            width="560"
+            height="315"
+            src="{{ job.embed_url }}"
+            title="YouTube preview"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div class="details">
+          <h2>{{ job.video_title }}</h2>
+          <p>Job ID: <code>{{ job.id }}</code></p>
+          <div class="actions">
+            <a class="btn" href="{{ job.vtt_download }}">Download VTT</a>
+            <a class="btn primary" href="{{ job.zip_download }}">Download TXT ZIP</a>
+          </div>
+        </div>
+      </section>
+      {% endif %}
+    </main>
+  </body>
+</html>
+
